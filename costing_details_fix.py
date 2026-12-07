@@ -1,6 +1,5 @@
 import csv
 import sys
-import argparse as arg
 import os
 from pathlib import Path
 
@@ -27,7 +26,7 @@ class LineItem:
         
         self.description = description
         self.vendor = vendor
-        if uom == 'Box' or uom == 'Bag' or uom == 'Package' or uom == 'Bottle' or uom == 'Thousand':
+        if uom == 'Box' or uom == 'Bag' or uom == 'Package' or uom == 'Bottle':
             self.uom = 'Each'
             self.unit_cost = float(unit_cost)
 
@@ -42,6 +41,10 @@ class LineItem:
         elif uom == 'Pound':
             self.uom = 'Kilogram'
             self.unit_cost = round(float(unit_cost) / 0.453592, 4)
+
+        elif uom == 'Thousand':
+            self.uom = 'Each'
+            self.unit_cost = round(float(unit_cost) / 1000, 4)
 
         else:
             self.uom = uom
